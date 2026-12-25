@@ -1,46 +1,10 @@
 <!doctype html>
-<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en-IN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free UPI QR Code Generator | Tryone Digital Labs</title>
 <meta name="description" content="Free UPI QR code generator for shops and freelancers in India. Add amount and note, download PNG, print a counter poster. No sign-up.">
 <meta property="og:title" content="Free UPI QR Code Generator"><meta property="og:description" content="Free UPI QR code generator for shops and freelancers in India. Add amount and note, download PNG, print a counter poster. No sign-up.">
 <link rel="icon" href="logo.png">
-<style>
-:root{--g:#5a9e3a;--g2:#8cc460;--ink:#2b2e33;--mut:#6a7078;--bg:#f5f7f4;--card:#fff;--line:#dfe4dc;--bad:#c0392b}
-@media(prefers-color-scheme:dark){:root{--ink:#eef1ec;--mut:#a3aaa0;--bg:#16181b;--card:#202327;--line:#33383d;--g:#8cc460}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header.top{background:#2b2e33;color:#fff;border-bottom:4px solid var(--g2)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-header.top .wrap{display:flex;align-items:center;gap:16px;padding:12px 16px;flex-wrap:wrap}
-header.top img{height:42px;width:auto;background:#fff;border-radius:6px;padding:3px 8px}
-header.top h1{font-size:20px;margin:0;font-weight:700}
-header.top p{margin:0;color:#c9d0c6;font-size:13px}
-main{padding:22px 0 40px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-.card h2{font-size:16px;margin:0 0 12px}
-label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 3px;font-weight:600}
-input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px 10px}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--g2);outline-offset:0}
-textarea{min-height:70px;resize:vertical}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-button,.btn{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 16px;background:var(--g);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
-button.alt,.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
-button:hover,.btn:hover{filter:brightness(1.07)}
-.out{font-variant-numeric:tabular-nums}
-.big{font-size:28px;font-weight:800;color:var(--g)}
-.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
-.kv:last-child{border:0}
-.note{font-size:12.5px;color:var(--mut)}
-.err{color:var(--bad);font-size:13px;min-height:18px}
-.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
-.bar>i{display:block;height:100%;background:var(--g);width:0;transition:width .25s}
-footer.ft{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--mut);font-size:13px}
-footer.ft a{color:var(--g);font-weight:600}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-@media print{header.top,footer.ft,.noprint{display:none!important}body{background:#fff;color:#000}}
-</style></head><body>
+<link rel="stylesheet" href="style.css"></head><body>
 <header class="top"><div class="wrap"><a href="https://www.tryonedigitallabsind.com" target="_blank" rel="noopener"><img src="logo.png" alt="Tryone Digital Labs"></a><div><h1>Free UPI QR Code Generator</h1><p>Make a payment QR for your shop in seconds. Any UPI app can scan it. Download it or print a counter poster.</p></div></div></header>
 <main><div class="wrap">
 
@@ -50,8 +14,10 @@ footer.ft a{color:var(--g);font-weight:600}
  <label>Shop / payee name</label><input id="pn" placeholder="e.g. Sharma Traders">
  <div class="row"><div><label>Amount in Rs (optional)</label><input id="am" type="number" min="0" step="0.01" placeholder="leave blank to let customer enter"></div>
  <div><label>Note (optional)</label><input id="tn" maxlength="50" placeholder="e.g. Order 102"></div></div>
- <div class="err" id="err"></div>
- <div class="acts"><button id="dl" type="button">Download PNG</button><button class="alt" id="pr" type="button">Print poster</button><button class="alt" id="cp" type="button">Copy UPI link</button></div>
+ <label for="lang">Poster language</label><select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="ne">नेपाली</option></select>
+ <div class="err" id="err" role="alert"></div>
+ <div class="acts"><button id="dl" type="button">Download PNG</button><button class="alt" id="svg" type="button">Download SVG</button><button class="alt" id="pr" type="button">Print poster</button><button class="alt" id="cp" type="button">Copy UPI link</button></div>
+ <div class="acts"><button class="alt" id="keep" type="button">Remember my shop</button><button class="alt" id="forget" type="button">Forget</button></div>
  <p class="note">Check the QR with your own UPI app before you print it. This tool only builds the standard <code>upi://pay</code> link; it never touches your money or bank account.</p>
 </div>
 <div class="card" style="text-align:center" id="poster">
@@ -60,30 +26,9 @@ footer.ft a{color:var(--g);font-weight:600}
  <div id="qr" style="display:inline-block;background:#fff;padding:14px;border-radius:12px"></div>
  <div id="pAm" class="big" style="margin-top:8px"></div>
  <div id="pVpa" class="note"></div>
- <div class="note" style="margin-top:6px">Works with any UPI app</div>
+ <div class="note" id="pFoot" style="margin-top:6px">Works with any UPI app</div>
 </div></div>
 
 </div></main>
 <footer class="ft"><div class="wrap">Free and open source (MIT). Made by <a href="https://www.tryonedigitallabsind.com" target="_blank" rel="noopener">Tryone Digital Labs</a>, Siliguri: digital marketing, websites and business software. If this saved you time, please <a href="https://github.com/tryonedigitallabsind/free-upi-qr-code-generator" target="_blank" rel="noopener">star the repo on GitHub</a>. Your data stays in your browser; nothing is uploaded.</div></footer>
-<script src="qrcode.js"></script><script>
-var $=function(i){return document.getElementById(i)};
-var link='';
-function build(){
- var v=$('vpa').value.trim(),n=$('pn').value.trim(),a=$('am').value.trim(),t=$('tn').value.trim(),err='';
- if(v&&!/^[a-zA-Z0-9._-]{2,256}@[a-zA-Z]{2,64}$/.test(v))err='This does not look like a UPI ID. It should look like name@bank.';
- if(a&&!(parseFloat(a)>0))err=err||'Amount must be more than zero.';
- $('err').textContent=err;
- if(!v||err){$('qr').innerHTML='<div style="width:220px;height:220px;display:flex;align-items:center;justify-content:center;color:#888">Enter a UPI ID</div>';link='';$('pVpa').textContent='';$('pAm').textContent='';$('pName').textContent=n;return}
- var u='upi://pay?pa='+encodeURIComponent(v)+(n?'&pn='+encodeURIComponent(n):'')+(a?'&am='+parseFloat(a).toFixed(2):'')+'&cu=INR'+(t?'&tn='+encodeURIComponent(t):'');
- link=u;var q=qrcode(0,'M');q.addData(u);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true});
- var s=$('qr').querySelector('svg');s.style.width='240px';s.style.height='240px';s.style.maxWidth='100%';
- $('pName').textContent=n;$('pVpa').textContent=v;$('pAm').textContent=a?'Rs '+parseFloat(a).toLocaleString('en-IN',{minimumFractionDigits:2}):'';
-}
-['vpa','pn','am','tn'].forEach(function(i){$(i).addEventListener('input',build)});
-$('dl').onclick=function(){if(!link){return}var s=$('qr').querySelector('svg'),x=new XMLSerializer().serializeToString(s),img=new Image();
- img.onload=function(){var c=document.createElement('canvas');c.width=c.height=800;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,800,800);g.drawImage(img,40,40,720,720);var a=document.createElement('a');a.download='upi-qr.png';a.href=c.toDataURL('image/png');a.click()};
- img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x)};
-$('pr').onclick=function(){window.print()};
-$('cp').onclick=function(){if(!link)return;if(navigator.clipboard)navigator.clipboard.writeText(link).then(function(){$('cp').textContent='Copied'},function(){});setTimeout(function(){$('cp').textContent='Copy UPI link'},1500)};
-build();
-</script></body></html>
+<script src="qrcode.js"></script><script src="core.js"></script><script src="app.js"></script></body></html>

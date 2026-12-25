@@ -2,40 +2,49 @@
 
 # Free UPI QR Code Generator
 
-Make a payment QR for your shop in seconds. Any UPI app can scan it. Download it or print a counter poster.
+Make a UPI payment QR code and a counter poster.
 
 **Live tool:** https://tryonedigitallabsind.github.io/free-upi-qr-code-generator/
 
-![license](https://img.shields.io/badge/license-MIT-green) ![no install](https://img.shields.io/badge/install-none-blue) ![privacy](https://img.shields.io/badge/data-stays%20in%20your%20browser-brightgreen)
+[![CI](https://github.com/tryonedigitallabsind/free-upi-qr-code-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/tryonedigitallabsind/free-upi-qr-code-generator/actions) ![license](https://img.shields.io/badge/license-MIT-green)
 
-## What it does
+![Desktop screenshot](docs/screenshot-desktop.png)
 
-- Builds a standard UPI payment QR that works with every UPI app
-- Optional fixed amount and note, so each bill can have its own QR
-- Download as a PNG or print a clean counter poster with your shop name
-- Checks the UPI ID format before you print
-- Nothing is stored or sent anywhere
+## Features
 
-## How to use
+- Amount and note are optional
+- Poster text in English, Hindi, Bengali or Nepali
+- Download as PNG or SVG, print a poster, copy the UPI link
+- Remember your shop details on your device
 
-1. Enter your UPI ID and shop name.
-2. Add an amount or note if you want a fixed-amount QR.
-3. Press **Download PNG** or **Print poster**.
+## Privacy
 
-Everything runs in your browser. No sign-up, no server, no tracking, and your data is never uploaded.
+Everything runs in your browser. No sign-up, no tracking and no server: what you type is not uploaded. A Content Security Policy blocks the page from making network connections.
+
+## Known limitations
+
+- It cannot check that a UPI ID exists or tell you that a payment arrived. Test with your own UPI app and confirm payments in your bank or UPI app.
+- Some UPI apps or banks may limit payments made from a QR picture.
+- Translations are short and have not been reviewed by a professional translator.
 
 ## Run it yourself
 
-Download `index.html` (and `logo.png`, `qrcode.js` if present) into one folder and open `index.html` in any browser.
+No build step. Download the repository and open `index.html`, or host the folder on any static web host.
 
-QR codes use the MIT-licensed [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) library, included as `qrcode.js`.
+## Develop
+
+```bash
+npm install
+npm test                                  # unit tests
+npx playwright install chromium && npm run e2e   # browser tests
+```
+
+`core.js` holds the logic, `app.js` the page behaviour, `style.css` the design.
 
 ## About
 
-Built and maintained by [Tryone Digital Labs](https://www.tryonedigitallabsind.com), a digital growth company in Siliguri, West Bengal: digital marketing, websites, SaaS software, political consulting, PR and branding.
-
-If this tool helps your business, please give the repo a star. Issues and pull requests are welcome.
+Built by [Tryone Digital Labs](https://www.tryonedigitallabsind.com/), Siliguri, West Bengal.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). The QR library (`qrcode.js`, Kazuhiko Arase, MIT) keeps its own licence header.
